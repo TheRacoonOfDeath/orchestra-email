@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-email\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 13:17+0100\n"
+"POT-Creation-Date: 2026-12-02 12:43+0100\n"
 "PO-Revision-Date: 2026-10-16 00:00+0000\n"
 "Last-Translator: Julian Nickerl\n"
 "Language-Team: German\n"
@@ -219,7 +219,7 @@ msgstr "Orchester-E-Mail"
 msgid "Date"
 msgstr "Datum"
 
-#: src/Privacy/PersonalData.php:161 src/Ui/AutomaticEmailsView.php:123
+#: src/Privacy/PersonalData.php:161 src/Ui/AutomaticEmailsView.php:174
 #: src/Ui/EmailView.php:159 src/Ui/EmailView.php:263 src/Ui/EmailView.php:389
 msgid "Subject"
 msgstr "Betreff"
@@ -254,11 +254,11 @@ msgstr "Es wird wieder der Standardtext verwendet."
 msgid "The text has been saved."
 msgstr "Der Text wurde gespeichert."
 
-#: src/Ui/AutomaticEmailsView.php:46
+#: src/Ui/AutomaticEmailsView.php:50
 msgid "There are no automatic emails you may change."
 msgstr "Es gibt keine automatischen E-Mails, die du ändern darfst."
 
-#: src/Ui/AutomaticEmailsView.php:50
+#: src/Ui/AutomaticEmailsView.php:54
 msgid ""
 "The system sends these emails by itself. Members can turn them off in their "
 "profile."
@@ -266,19 +266,33 @@ msgstr ""
 "Diese E-Mails verschickt das System von selbst. Mitglieder können sie in "
 "ihrem Profil abschalten."
 
-#: src/Ui/AutomaticEmailsView.php:67 src/Ui/AutomaticEmailsView.php:81
+#. translators: %s: name of an automatic email, e.g. "Changed parts"
+#: src/Ui/AutomaticEmailsView.php:95
+#, php-format
+msgid "%s (changed)"
+msgstr "%s (geändert)"
+
+#: src/Ui/AutomaticEmailsView.php:105
+msgid "Automatic email"
+msgstr "Automatische E-Mail"
+
+#: src/Ui/AutomaticEmailsView.php:108
+msgid "Show"
+msgstr "Anzeigen"
+
+#: src/Ui/AutomaticEmailsView.php:118 src/Ui/AutomaticEmailsView.php:132
 msgid "Sender name"
 msgstr "Absendername"
 
-#: src/Ui/AutomaticEmailsView.php:69 src/Ui/AutomaticEmailsView.php:112
+#: src/Ui/AutomaticEmailsView.php:120 src/Ui/AutomaticEmailsView.php:163
 msgid "Changed"
 msgstr "Geändert"
 
-#: src/Ui/AutomaticEmailsView.php:70 src/Ui/AutomaticEmailsView.php:113
+#: src/Ui/AutomaticEmailsView.php:121 src/Ui/AutomaticEmailsView.php:164
 msgid "Default"
 msgstr "Standard"
 
-#: src/Ui/AutomaticEmailsView.php:72
+#: src/Ui/AutomaticEmailsView.php:123
 msgid ""
 "Recipients see this name as the sender of all emails sent from here, written "
 "or automatic. Replies still go to the reply address."
@@ -287,30 +301,30 @@ msgstr ""
 "verschickt werden, geschrieben oder automatisch. Antworten gehen weiterhin "
 "an die Antwortadresse."
 
-#: src/Ui/AutomaticEmailsView.php:86 src/Ui/AutomaticEmailsView.php:141
+#: src/Ui/AutomaticEmailsView.php:137 src/Ui/AutomaticEmailsView.php:192
 msgid "Save"
 msgstr "Speichern"
 
 #. translators: %s: default sender name, e.g. "Orchestra"
-#: src/Ui/AutomaticEmailsView.php:91
+#: src/Ui/AutomaticEmailsView.php:142
 #, php-format
 msgid "Reset to \"%s\""
 msgstr "Auf „%s“ zurücksetzen"
 
-#: src/Ui/AutomaticEmailsView.php:130 src/Ui/EmailView.php:269
+#: src/Ui/AutomaticEmailsView.php:181 src/Ui/EmailView.php:269
 #: src/Ui/EmailView.php:391
 msgid "Message"
 msgstr "Nachricht"
 
-#: src/Ui/AutomaticEmailsView.php:135
+#: src/Ui/AutomaticEmailsView.php:186
 msgid "These placeholders are replaced for every recipient:"
 msgstr "Diese Platzhalter werden für jeden Empfänger ersetzt:"
 
-#: src/Ui/AutomaticEmailsView.php:145
+#: src/Ui/AutomaticEmailsView.php:196
 msgid "Replace your text with the default text?"
 msgstr "Deinen Text durch den Standardtext ersetzen?"
 
-#: src/Ui/AutomaticEmailsView.php:147
+#: src/Ui/AutomaticEmailsView.php:198
 msgid "Reset to default"
 msgstr "Auf Standard zurücksetzen"
 

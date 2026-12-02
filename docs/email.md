@@ -149,7 +149,10 @@ Since 0.10, plugins can register emails that the system sends by itself, e.g. or
 email to members whose parts changed. Every automatic email has a default text with placeholders;
 the users with the email's capability (orchestra-projects: organizers) change it on the tab
 **Automatic emails** of the Email page (**Email → Automatic Emails** in wp-admin), and **Reset to
-default** goes back to the default. Changed texts are stored in the option
+default** goes back to the default. Since 0.13 the tab shows one email at a time: a dropdown lists
+the emails the user may change (changed ones marked "(changed)") and switches as soon as another
+one is chosen (orchestra-core 0.20; otherwise with **Show**). The choice is in the URL,
+`?orchestra_automatic=<ID>`, by default the first email, so saving returns to the same email. Changed texts are stored in the option
 `orchestra_email_automatic_templates`; an email without one uses its default, which follows the
 Orchestra language.
 

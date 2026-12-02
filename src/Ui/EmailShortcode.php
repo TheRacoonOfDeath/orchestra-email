@@ -47,7 +47,10 @@ final class EmailShortcode
             return Html::notAllowed(\__('You are not allowed to send emails.', 'orchestra-email'));
         }
 
-        $pageUrl = \remove_query_arg([self::VIEW_PARAMETER, 'sent', 'groups'], Redirect::currentUrl());
+        $pageUrl = \remove_query_arg(
+            [self::VIEW_PARAMETER, 'sent', 'groups', AutomaticEmailsView::SELECT_PARAMETER],
+            Redirect::currentUrl()
+        );
         $logUrl = \add_query_arg(self::VIEW_PARAMETER, 'log', $pageUrl);
         $requested = \is_string($_GET[self::VIEW_PARAMETER] ?? null) ? $_GET[self::VIEW_PARAMETER] : 'compose';
         $current = isset($tabs[$requested]) ? $requested : \array_key_first($tabs);

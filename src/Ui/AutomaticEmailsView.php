@@ -6,6 +6,7 @@ namespace Orchestra\Email\Ui;
 
 use Orchestra\Core\Ui\Form;
 use Orchestra\Core\Ui\Html;
+use Orchestra\Core\Ui\Redirect;
 use Orchestra\Email\Automatic\AutomaticEmail;
 use Orchestra\Email\EmailDraft;
 use Orchestra\Email\EmailService;
@@ -15,9 +16,12 @@ use Orchestra\Email\SenderName;
  * The texts of the automatic emails, for the users who may change them, and for administrators the
  * sender name of all emails. Shown on the "Automatic emails" tab of `[orchestra_email]` and in
  * wp-admin; saving posts to {@see AutomaticEmailsController} and {@see SenderNameController}.
+ * One email is shown at a time, chosen with `?orchestra_automatic=<ID>` (default: the first).
  */
 final class AutomaticEmailsView
 {
+    public const SELECT_PARAMETER = 'orchestra_automatic';
+
     public function __construct(private readonly EmailService $email)
     {
     }
@@ -50,11 +54,58 @@ final class AutomaticEmailsView
             'The system sends these emails by itself. Members can turn them off in their profile.',
             'orchestra-email'
         ) . '</p>';
-        foreach ($emails as $index => $email) {
-            $html .= $this->card($email, $index);
+        $requested = \is_string($_GET[self::SELECT_PARAMETER] ?? null)
+            ? \sanitize_key($_GET[self::SELECT_PARAMETER])
+            : '';
+        $selected = $emails[0];
+        foreach ($emails as $email) {
+            if ($email->id === $requested) {
+                $selected = $email;
+            }
+        }
+        if (\count($emails) > 1) {
+            $html .= $this->selector($emails, $selected);
         }
 
-        return $html;
+        return $html . $this->card($selected);
+    }
+
+    /**
+     * Chooses the email to change. Without JavaScript (or orchestra-core before 0.20), "Show" switches.
+     *
+     * @param list<AutomaticEmail> $emails
+     */
+    private function selector(array $emails, AutomaticEmail $selected): string
+    {
+        $base = \remove_query_arg(self::SELECT_PARAMETER, Redirect::currentUrl());
+        // The page's own query, e.g. ?page_id=5&orchestra_view=automatic or ?page=…, survives the GET form.
+        $hidden = '';
+        \parse_str((string) \wp_parse_url($base, PHP_URL_QUERY), $query);
+        foreach ($query as $key => $value) {
+            if (\is_string($value)) {
+                $hidden .= Form::hidden((string) $key, $value);
+            }
+        }
+
+        $options = '';
+        foreach ($emails as $email) {
+            $label = $this->email->automaticTemplate($email)['custom']
+                ? \sprintf(
+                    /* translators: %s: name of an automatic email, e.g. "Changed parts" */
+                    \__('%s (changed)', 'orchestra-email'),
+                    $email->label
+                )
+                : $email->label;
+            $options .= '<option value="' . \esc_attr($email->id) . '"' . \selected($email->id, $selected->id, false)
+                . '>' . \esc_html($label) . '</option>';
+        }
+
+        return '<form method="get" action="' . \esc_url($base) . '" class="orchestra-actions"'
+            . ' data-orchestra-no-unsaved>' . $hidden
+            . '<label for="orchestra-email-automatic-select">' . \esc_html__('Automatic email', 'orchestra-email')
+            . '</label><select id="orchestra-email-automatic-select" name="' . self::SELECT_PARAMETER
+            . '" data-orchestra-autosubmit style="width:auto">' . $options . '</select>'
+            . Form::submit(\__('Show', 'orchestra-email')) . '</form>';
     }
 
     /**
@@ -96,10 +147,10 @@ final class AutomaticEmailsView
         return $html . '</div></form></div>';
     }
 
-    private function card(AutomaticEmail $email, int $index): string
+    private function card(AutomaticEmail $email): string
     {
         $template = $this->email->automaticTemplate($email);
-        $prefix = 'orchestra-email-automatic-' . $index;
+        $prefix = 'orchestra-email-automatic';
 
         $placeholders = [];
         foreach ($email->placeholders as $name => $description) {
@@ -126,9 +177,9 @@ final class AutomaticEmailsView
             )
             . Html::field(
                 // wp_editor() allows only lowercase letters and underscores.
-                'orchestra_email_automatic_' . $index,
+                'orchestra_email_automatic',
                 \__('Message', 'orchestra-email'),
-                Editor::html('orchestra_email_automatic_' . $index, 'body', $template['body'])
+                Editor::html('orchestra_email_automatic', 'body', $template['body'])
             );
         if ($placeholders !== []) {
             $html .= '<div class="orchestra-field__hint">' . \esc_html__(
