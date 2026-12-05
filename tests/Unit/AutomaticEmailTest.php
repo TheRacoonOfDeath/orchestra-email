@@ -65,6 +65,20 @@ final class AutomaticEmailTest extends TestCase
         $this->assertSame([], $registry->editableBy(2));
     }
 
+    public function testEditableEmailsAreSortedByLabel(): void
+    {
+        WordPress::$userCapabilities[1] = ['orchestra_test_edit'];
+        $registry = (new AutomaticEmailRegistry())
+            ->add(self::email('orchestra_test_zeta', 'Zeta'))
+            ->add(self::email('orchestra_test_alpha', 'alpha'))
+            ->add(self::email('orchestra_test_beta', 'Beta'));
+
+        $this->assertSame(
+            ['alpha', 'Beta', 'Zeta'],
+            \array_map(static fn (AutomaticEmail $email): string => $email->label, $registry->editableBy(1))
+        );
+    }
+
     public function testRejectsInvalidIds(): void
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -94,11 +108,11 @@ final class AutomaticEmailTest extends TestCase
         $this->assertSame([1, 2, 4], $resolver->stillReceiving([1, 2, 3, 4]), 'written emails skip the opt-out');
     }
 
-    private static function email(): AutomaticEmail
+    private static function email(string $id = 'orchestra_test_changed', string $label = 'Changed'): AutomaticEmail
     {
         return new AutomaticEmail(
-            'orchestra_test_changed',
-            'Changed',
+            $id,
+            $label,
             'When something changed',
             'orchestra_test_edit',
             'Default {project}',

@@ -40,13 +40,17 @@ final class AutomaticEmailRegistry
     }
 
     /**
-     * @return list<AutomaticEmail> the emails whose text the user may change, in registration order
+     * @return list<AutomaticEmail> the emails whose text the user may change, sorted by label
      */
     public function editableBy(int $userId): array
     {
-        return \array_values(\array_filter(
+        $emails = \array_values(\array_filter(
             $this->emails,
             static fn (AutomaticEmail $email): bool => $email->canBeEditedBy($userId)
         ));
+        // The registration order depends on the plugins' load order and means nothing to the user.
+        \usort($emails, static fn (AutomaticEmail $a, AutomaticEmail $b): int => \strnatcasecmp($a->label, $b->label));
+
+        return $emails;
     }
 }
