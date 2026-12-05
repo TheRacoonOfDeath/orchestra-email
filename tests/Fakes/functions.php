@@ -155,6 +155,14 @@ function sanitize_text_field(string $text): string
     return \trim((string) \preg_replace('/[\r\n\t ]+/', ' ', \strip_tags($text)));
 }
 
+/**
+ * Simplified: only the letters the tests use.
+ */
+function remove_accents(string $text): string
+{
+    return \strtr($text, ['Ä' => 'A', 'Ö' => 'O', 'Ü' => 'U', 'ä' => 'a', 'ö' => 'o', 'ü' => 'u', 'ß' => 'ss']);
+}
+
 function esc_html(string $text): string
 {
     return \htmlspecialchars($text, ENT_QUOTES);

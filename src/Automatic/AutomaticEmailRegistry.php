@@ -49,7 +49,11 @@ final class AutomaticEmailRegistry
             static fn (AutomaticEmail $email): bool => $email->canBeEditedBy($userId)
         ));
         // The registration order depends on the plugins' load order and means nothing to the user.
-        \usort($emails, static fn (AutomaticEmail $a, AutomaticEmail $b): int => \strnatcasecmp($a->label, $b->label));
+        // Not strnatcasecmp(): it skips spaces, putting "Reminder, past" before "Reminder about".
+        \usort($emails, static fn (AutomaticEmail $a, AutomaticEmail $b): int => \strcasecmp(
+            \remove_accents($a->label),
+            \remove_accents($b->label)
+        ));
 
         return $emails;
     }

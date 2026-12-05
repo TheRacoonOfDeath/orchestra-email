@@ -71,10 +71,13 @@ final class AutomaticEmailTest extends TestCase
         $registry = (new AutomaticEmailRegistry())
             ->add(self::email('orchestra_test_zeta', 'Zeta'))
             ->add(self::email('orchestra_test_alpha', 'alpha'))
-            ->add(self::email('orchestra_test_beta', 'Beta'));
+            ->add(self::email('orchestra_test_beta', 'Beta'))
+            ->add(self::email('orchestra_test_umlaut', 'Ärger'))
+            ->add(self::email('orchestra_test_past', 'Erinnerung, vergangene Projekte'))
+            ->add(self::email('orchestra_test_deadline', 'Erinnerung an den Anmeldeschluss'));
 
         $this->assertSame(
-            ['alpha', 'Beta', 'Zeta'],
+            ['alpha', 'Ärger', 'Beta', 'Erinnerung an den Anmeldeschluss', 'Erinnerung, vergangene Projekte', 'Zeta'],
             \array_map(static fn (AutomaticEmail $email): string => $email->label, $registry->editableBy(1))
         );
     }
