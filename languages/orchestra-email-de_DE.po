@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-email\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 12:43+0100\n"
+"POT-Creation-Date: 2026-12-14 22:53+0100\n"
 "PO-Revision-Date: 2026-10-16 00:00+0000\n"
 "Last-Translator: Julian Nickerl\n"
 "Language-Team: German\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/Admin/ComposePage.php:61 src/Admin/ComposePage.php:62 src/Plugin.php:124
+#: src/Admin/ComposePage.php:61 src/Admin/ComposePage.php:62 src/Plugin.php:133
 msgid "Email"
 msgstr "E-Mail"
 
@@ -127,26 +127,19 @@ msgstr "Die ausgewählten Gruppen haben keine Empfänger."
 msgid "Sent by %1$s via %2$s to: %3$s"
 msgstr "Gesendet von %1$s über %2$s an: %3$s"
 
-#: src/Plugin.php:125
+#: src/Plugin.php:134
 msgid "Write to members and project participants."
 msgstr "Schreibe an Mitglieder und Projektteilnehmer."
 
-#: src/Plugin.php:136
+#: src/Plugin.php:144
 msgid "Email attachments"
 msgstr "E-Mail-Anhänge"
 
-#: src/Plugin.php:192
+#: src/Plugin.php:199
 msgid ""
-"Orchestra Email needs Orchestra Core 0.7 or later. Please update Orchestra "
-"Core; until then, Orchestra Core sends the emails itself."
-msgstr ""
-"Orchestra Email braucht Orchestra Core 0.7 oder neuer. Bitte aktualisiere "
-"Orchestra Core; bis dahin verschickt Orchestra Core die E-Mails selbst."
-
-#: src/Plugin.php:196
-msgid "Orchestra Email needs Orchestra Core. Please install and activate it."
-msgstr ""
-"Orchestra Email braucht Orchestra Core. Bitte installiere und aktiviere es."
+"Orchestra Email needs Orchestra Core 0.24 or later. Please install, activate "
+"or update it."
+msgstr "Orchestra Email braucht Orchestra Core 0.24 oder neuer. Bitte installiere, aktiviere oder aktualisiere es."
 
 #: src/Privacy/PersonalData.php:42 src/Privacy/PersonalData.php:57
 msgid "Orchestra emails"
@@ -609,6 +602,19 @@ msgstr "E-Mails werden jetzt als „%s“ verschickt."
 
 #~ msgid "Open in my email app"
 #~ msgstr "In meinem E-Mail-Programm öffnen"
+
+#~ msgid ""
+#~ "Orchestra Email needs Orchestra Core 0.7 or later. Please update "
+#~ "Orchestra Core; until then, Orchestra Core sends the emails itself."
+#~ msgstr ""
+#~ "Orchestra Email braucht Orchestra Core 0.7 oder neuer. Bitte aktualisiere "
+#~ "Orchestra Core; bis dahin verschickt Orchestra Core die E-Mails selbst."
+
+#~ msgid ""
+#~ "Orchestra Email needs Orchestra Core. Please install and activate it."
+#~ msgstr ""
+#~ "Orchestra Email braucht Orchestra Core. Bitte installiere und aktiviere "
+#~ "es."
 
 #~ msgid ""
 #~ "Plain text. Every recipient gets their own email; replies go to your "

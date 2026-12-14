@@ -136,12 +136,15 @@ add_action(EmailService::REGISTER_GROUPS_ACTION, function (EmailGroupRegistry $g
 Other plugins link to the compose screen with groups preselected:
 
 ```php
-if (\Orchestra\Email\Plugin::running()) {
+if (Dependencies::supports(self::class, \Orchestra\Email\Plugin::class)) {
     $url = \Orchestra\Email\Plugin::instance()->email()->composeUrl(['orchestra_projects_12_accepted']);
 }
 ```
 
-`Plugin::running()` is false while orchestra-email waits for orchestra-core 0.7 (see below).
+`Dependencies::supports()` of orchestra-core 0.24 (with orchestra-email in the plugin's `SUPPORTS`)
+is false while orchestra-email is missing, too old or switched off. `Plugin::running()` still
+works: it is false while orchestra-email is switched off, since 0.14 also when orchestra-core is
+older than 0.24.
 
 ## Automatic emails
 
@@ -296,5 +299,6 @@ unchanged and keeps everything that is stored, so sites that update lose nothing
 
 The PHP namespace (`Orchestra\Email`), the hooks (`orchestra_email_…`) and the text domain
 (`orchestra-email`) are new. While orchestra-core 0.6 or earlier is active, orchestra-email
-stays off and shows a notice, so no email is sent twice. orchestra-core 0.7 no longer contains
+stays off and shows a notice, so no email is sent twice (since 0.14 it needs orchestra-core 0.24,
+see orchestra-core's dependency check). orchestra-core 0.7 no longer contains
 the email service, keeps the data on uninstall and asks administrators to install this plugin.

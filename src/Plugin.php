@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Orchestra\Email;
 
 use LogicException;
+use Orchestra\Core\Dependencies;
 use Orchestra\Core\Files\PrivateDirectoryCheck;
 use Orchestra\Core\Plugin as Core;
 use Orchestra\Core\Ui\Menu;
@@ -25,6 +26,12 @@ use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin
 {
+    /** The version in the plugin header, checked by orchestra-core's {@see Dependencies}. */
+    public const VERSION = '0.13.2';
+
+    /** Plugins and minimum versions without which this plugin stays switched off. */
+    public const REQUIRES = [Core::class => '0.24.0'];
+
     /**
      * Update metadata, attached to every GitHub release by build-plugin.sh. This download link
      * always points to the latest release and, unlike the GitHub API, has no rate limit for
@@ -32,9 +39,6 @@ final class Plugin
      */
     private const UPDATE_METADATA_URL =
         'https://github.com/TheRacoonOfDeath/orchestra-email/releases/latest/download/update.json';
-
-    /** orchestra-core before 0.7 contained the email service itself. */
-    private const LEGACY_CORE_EMAIL = 'Orchestra\Core\Email\EmailService';
 
     private static ?self $instance = null;
 
@@ -55,8 +59,10 @@ final class Plugin
     }
 
     /**
-     * Starts the plugin, unless orchestra-core is missing or still sends emails itself: two email
-     * services would send every queued email twice.
+     * Starts the plugin, unless orchestra-core is missing or too old (before 0.7, core sent the
+     * emails itself, and two email services would send every queued email twice). Core is loaded
+     * before this plugin, so the check can run while the plugin file is loaded: other plugins use
+     * the email service on `plugins_loaded`.
      */
     public static function boot(string $pluginFile): ?self
     {
@@ -65,8 +71,11 @@ final class Plugin
         }
 
         PucFactory::buildUpdateChecker(self::UPDATE_METADATA_URL, $pluginFile, 'orchestra-email');
-        if (!\class_exists(Menu::class) || \class_exists(self::LEGACY_CORE_EMAIL)) {
+        if (!\class_exists(Dependencies::class)) {
             \add_action('admin_notices', [self::class, 'showCoreNotice']);
+            return null;
+        }
+        if (!Dependencies::check(self::class, [EmailShortcode::TAG])) {
             return null;
         }
 
@@ -128,7 +137,6 @@ final class Plugin
                 80
             ));
         });
-        // The check of private directories exists since orchestra-core 0.13.
         if (\class_exists(PrivateDirectoryCheck::class)) {
             \add_action(PrivateDirectoryCheck::REGISTER_ACTION, function (PrivateDirectoryCheck $check): void {
                 $check->add(
@@ -187,14 +195,9 @@ final class Plugin
             return;
         }
 
-        $message = \class_exists(self::LEGACY_CORE_EMAIL)
-            ? \__(
-                'Orchestra Email needs Orchestra Core 0.7 or later. Please update Orchestra Core; until then,'
-                    . ' Orchestra Core sends the emails itself.',
-                'orchestra-email'
-            )
-            : \__('Orchestra Email needs Orchestra Core. Please install and activate it.', 'orchestra-email');
-
-        echo '<div class="notice notice-error"><p>' . \esc_html($message) . '</p></div>';
+        echo '<div class="notice notice-error"><p>' . \esc_html__(
+            'Orchestra Email needs Orchestra Core 0.24 or later. Please install, activate or update it.',
+            'orchestra-email'
+        ) . '</p></div>';
     }
 }

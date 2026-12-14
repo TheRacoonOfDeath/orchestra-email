@@ -19,7 +19,7 @@ Part of the Orchestra plugin suite. Requires the [orchestra-core](https://github
 
 ## Installation
 
-1. Install and activate orchestra-core 0.7 or later.
+1. Install and activate orchestra-core 0.24 or later.
 2. Upload `orchestra-email-{VERSION}.zip` under **Plugins → Add New → Upload Plugin** and activate it.
 3. Create the Orchestra pages (**Create Orchestra pages** in wp-admin), or put `[orchestra_email]` on a page.
 

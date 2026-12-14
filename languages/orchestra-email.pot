@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-email\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 12:43+0100\n"
+"POT-Creation-Date: 2026-12-14 22:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: src/Admin/ComposePage.php:61 src/Admin/ComposePage.php:62 src/Plugin.php:124
+#: src/Admin/ComposePage.php:61 src/Admin/ComposePage.php:62 src/Plugin.php:133
 msgid "Email"
 msgstr ""
 
@@ -130,22 +130,18 @@ msgstr ""
 msgid "Sent by %1$s via %2$s to: %3$s"
 msgstr ""
 
-#: src/Plugin.php:125
+#: src/Plugin.php:134
 msgid "Write to members and project participants."
 msgstr ""
 
-#: src/Plugin.php:136
+#: src/Plugin.php:144
 msgid "Email attachments"
 msgstr ""
 
-#: src/Plugin.php:192
+#: src/Plugin.php:199
 msgid ""
-"Orchestra Email needs Orchestra Core 0.7 or later. Please update Orchestra "
-"Core; until then, Orchestra Core sends the emails itself."
-msgstr ""
-
-#: src/Plugin.php:196
-msgid "Orchestra Email needs Orchestra Core. Please install and activate it."
+"Orchestra Email needs Orchestra Core 0.24 or later. Please install, activate "
+"or update it."
 msgstr ""
 
 #: src/Privacy/PersonalData.php:42 src/Privacy/PersonalData.php:57
