@@ -12,7 +12,7 @@ use WP_User;
  * Sends the queued emails in batches with `wp_mail()`, one email per recipient.
  *
  * Runs right after an email was queued and then with WP-Cron until the queue is empty. WP-Cron runs
- * when the site is visited; on sites with little traffic, a server cron job makes sending reliable.
+ * when the site is visited, so on sites with little traffic the rest waits for the next visit.
  * A request sends for at most {@see SendTimeBudget::SECONDS}; the rest follows in the next batch.
  */
 final class EmailSender

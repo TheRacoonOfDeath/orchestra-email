@@ -270,9 +270,8 @@ programs that do not show HTML.
   emails still being sent is removed, and the emails queued for them are dropped (and leave the
   number of recipients).
 
-WP-Cron runs when the site is visited. On a site with little traffic, the remaining batches may
-wait for the next visit. For reliable sending, disable WP-Cron's page-load trigger
-(`define('DISABLE_WP_CRON', true);`) and call `wp-cron.php` from a server cron job every minute.
+WP-Cron runs when the site is visited. On a site with little traffic, the remaining batches wait
+for the next visit; they are sent then. The plugins need no server cron or other server setup.
 
 ## Deliverability
 
