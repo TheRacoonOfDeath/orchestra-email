@@ -72,6 +72,21 @@ function update_option(string $option, mixed $value, ?bool $autoload = null): bo
     return true;
 }
 
+function add_option(string $option, mixed $value = '', string $deprecated = '', bool|string|null $autoload = null): bool
+{
+    if (array_key_exists($option, WordPress::$options)) {
+        return false;
+    }
+    WordPress::$options[$option] = $value;
+
+    return true;
+}
+
+function wp_cache_delete(int|string $key, string $group = ''): bool
+{
+    return true;
+}
+
 function delete_option(string $option): bool
 {
     unset(WordPress::$options[$option]);

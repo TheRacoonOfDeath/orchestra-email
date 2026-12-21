@@ -13,6 +13,7 @@ use WP_User;
  *
  * Runs right after an email was queued and then with WP-Cron until the queue is empty. WP-Cron runs
  * when the site is visited; on sites with little traffic, a server cron job makes sending reliable.
+ * A request sends for at most {@see SendTimeBudget::SECONDS}; the rest follows in the next batch.
  */
 final class EmailSender
 {
@@ -28,14 +29,18 @@ final class EmailSender
     /** Seconds between two batches. */
     private const INTERVAL = 60;
 
-    private const LOCK_OPTION = 'orchestra_core_email_lock';
-    private const LOCK_TIMEOUT = 300;
+    private readonly SendLock $lock;
+    private readonly SendTimeBudget $budget;
 
     public function __construct(
         private readonly EmailLog $log,
         private readonly AttachmentService $attachments,
         private readonly RecipientResolver $resolver,
+        ?SendLock $lock = null,
+        ?SendTimeBudget $budget = null,
     ) {
+        $this->lock = $lock ?? new SendLock();
+        $this->budget = $budget ?? new SendTimeBudget();
     }
 
     /**
@@ -43,11 +48,17 @@ final class EmailSender
      */
     public function sendBatch(): void
     {
-        if (!$this->lock()) {
+        // This request has sent long enough, e.g. reminders for several projects in one cron run.
+        if ($this->budget->exhausted()) {
+            $this->schedule();
+            return;
+        }
+        if (!$this->lock->acquire()) {
             return;
         }
 
         try {
+            $this->budget->start();
             $batchSize = \apply_filters(self::BATCH_SIZE_FILTER, self::DEFAULT_BATCH_SIZE);
             $batchSize = \is_int($batchSize) && $batchSize > 0 ? $batchSize : self::DEFAULT_BATCH_SIZE;
 
@@ -69,6 +80,10 @@ final class EmailSender
 
             $files = [];
             foreach ($entries as $entry) {
+                // The entries not reached stay queued for the next batch.
+                if ($this->budget->exhausted()) {
+                    break;
+                }
                 $message = $messages[$entry['message_id']];
                 if (!isset($receiving[$message->automatic ?? ''][$entry['user_id']])) {
                     $this->log->drop($entry['id'], $entry['message_id']);
@@ -98,7 +113,7 @@ final class EmailSender
                 $this->schedule(self::INTERVAL);
             }
         } finally {
-            \delete_option(self::LOCK_OPTION);
+            $this->lock->release();
         }
     }
 
@@ -171,23 +186,5 @@ final class EmailSender
             \remove_action('phpmailer_init', $addText);
             \remove_filter('wp_mail_from_name', $fromName);
         }
-    }
-
-    /**
-     * Prevents two requests from sending the same emails at the same time.
-     */
-    private function lock(): bool
-    {
-        if (\add_option(self::LOCK_OPTION, \time(), '', false)) {
-            return true;
-        }
-
-        $since = \get_option(self::LOCK_OPTION);
-        if (\is_numeric($since) && \time() - (int) $since > self::LOCK_TIMEOUT) {
-            \update_option(self::LOCK_OPTION, \time(), false);
-            return true;
-        }
-
-        return false;
     }
 }

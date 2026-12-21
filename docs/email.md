@@ -238,6 +238,14 @@ programs that do not show HTML.
   valid email address; the log's number of recipients includes them.
 - The first batch is sent right away, the rest by the WP-Cron event `orchestra_core_email_send`
   every minute. A batch has 50 emails (filter `orchestra_email_batch_size`).
+- A request sends for at most 20 seconds in total (since 0.14.1), over all its batches, e.g. the
+  reminders for several projects in one WP-Cron run. What is left stays queued for the next batch.
+  PHP's `max_execution_time` does not count the time spent waiting for the mail server, so without
+  this limit sending could keep a PHP process busy for minutes.
+- Only one request sends at a time: the option `orchestra_core_email_lock` names the request that
+  holds it, and only that request releases it. A lock older than 5 minutes was left by a request
+  that ended early (e.g. was killed) and is taken over; since a batch stops after 20 seconds, a
+  running batch is never taken over, so no email is sent twice.
 - Right before each batch, its recipients pass `orchestra_email_recipients` again. Those a plugin
   removes (orchestra-members: members set inactive in the meantime, also the sender) are left out
   silently: they leave the queue and the log's number of recipients, and do not count as failed.
